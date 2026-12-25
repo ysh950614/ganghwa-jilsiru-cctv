@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>강화 오실 때 초지대교 교통 CCTV 2곳 | 강화질시루</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Malgun Gothic", "맑은 고딕", sans-serif; background: #f7f4ef; color: #2b2622; line-height: 1.6; }
+  header { padding: 22px 18px 8px; text-align: center; }
+  header .brand { font-size: 13px; color: #8a6d4b; letter-spacing: 1px; }
+  h1 { font-size: 22px; margin: 6px 0 4px; }
+  header p { margin: 0; font-size: 14px; color: #5c534b; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 14px; max-width: 1100px; margin: 0 auto; }
+  @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .cam { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .cam .label { padding: 12px 14px 4px; }
+  .cam .tag { display: inline-block; font-size: 12px; background: #e53935; color: #fff; border-radius: 4px; padding: 1px 7px; margin-right: 6px; vertical-align: middle; }
+  .cam h2 { font-size: 16px; margin: 4px 0 2px; display: inline; vertical-align: middle; }
+  .cam .where { font-size: 13px; color: #6d6259; margin: 2px 0 8px; }
+  video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
+  .status { font-size: 12px; color: #8a8077; padding: 6px 14px 12px; }
+  section.summary { background: #fff; border-radius: 14px; padding: 18px; max-width: 1100px; margin: 0 auto 14px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  section.summary h3 { margin: 0 0 8px; font-size: 17px; }
+  section.summary ul { margin: 0; padding-left: 20px; font-size: 14px; }
+  section.summary li { margin-bottom: 6px; }
+  .warn { background: #fff4e5; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-top: 10px; }
+  footer { text-align: center; font-size: 12px; color: #8a8077; padding: 14px 14px 28px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">강화질시루</div>
+  <h1>강화 오실 때, 초지대교 CCTV 먼저 확인하세요</h1>
+  <p>두 곳의 실시간 영상을 한 화면에서 같이 볼 수 있어요</p>
+</header>
+
+<main class="grid">
+  <div class="cam">
+    <div class="label"><span class="tag">LIVE</span><h2>대명항교차로 (초지대교 앞)</h2>
+      <div class="where">김포시 대곶면 약암리 · 김포 쪽 입구</div></div>
+    <video id="v1" controls muted playsinline autoplay></video>
+    <div class="status" id="s1">영상 연결 중...</div>
+  </div>
+
+  <div class="cam">
+    <div class="label"><span class="tag">LIVE</span><h2>초지교사거리</h2>
+      <div class="where">인천 강화군 길상면 초지리 · 강화 쪽 입구</div></div>
+    <video id="v2" controls muted playsinline autoplay></video>
+    <div class="status" id="s2">영상 연결 중...</div>
+  </div>
+</main>
+
+<section class="summary">
+  <h3>초지대교 교통, 이렇게 보세요</h3>
+  <ul>
+    <li>초지대교 일대는 주말과 저녁에 차가 몰리는 구간이에요. 강화 안쪽 도로는 보통 막히지 않는 편이에요.</li>
+    <li>2026년 12월, 강화경찰서가 초지교차로에서 김포 약암지구까지 신호를 연동했어요. 연동 뒤 토요일 정체 시간은 3시간에서 50분, 일요일은 5시간에서 3시간으로 줄었다고 발표했어요.</li>
+    <li>강화를 떠날 때 위 영상에서 차가 길게 늘어서 있으면, 강화질시루에서 차 한잔하며 기다렸다가 길이 풀리면 출발하세요.</li>
+    <li>영상은 위 두 곳의 실시간 화면이에요. 지금 상황은 영상에서 직접 확인해 주세요.</li>
+  </ul>
+  <div class="warn">운전 중에는 휴대폰 화면을 보지 마세요. 안전 운전 부탁드려요.</div>
+</section>
+
+<footer>
+  영상 출처: 김포시 교통정보센터(대명항교차로), 인천교통정보센터(초지교사거리)<br>
+  신호 연동 내용: 인터넷 강화뉴스 2026.12.17 보도 (강화경찰서 발표)<br>
+  © 강화질시루
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>
+  var cams = [
+    { id: 'v1', status: 's1', src: 'https://gimpo.cctvstream.net:8443/c018/playlist.m3u8' },
+    { id: 'v2', status: 's2', src: 'https://cctv.fitic.go.kr/cctv/L702.stream/playlist.m3u8' }
+  ];
+  cams.forEach(function (c) {
+    var video = document.getElementById(c.id);
+    var status = document.getElementById(c.status);
+    function ok() { status.textContent = '실시간 영상 재생 중 (재생이 멈추면 새로고침해 주세요)'; }
+    function fail() { status.textContent = '영상이 잠시 끊겼어요. 새로고침하거나 잠시 뒤 다시 열어 주세요.'; }
+    if (window.Hls && Hls.isSupported()) {
+      var hls = new Hls({ liveSyncDurationCount: 3 });
+      hls.loadSource(c.src);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function () { video.play().catch(function(){}); ok(); });
+      hls.on(Hls.Events.ERROR, function (e, d) { if (d.fatal) fail(); });
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = c.src;
+      video.addEventListener('loadedmetadata', ok);
+      video.addEventListener('error', fail);
+    } else {
+      fail();
+    }
+  });
+</script>
+</body>
+</html>
